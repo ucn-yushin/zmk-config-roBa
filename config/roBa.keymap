@@ -17,18 +17,21 @@
     // ボールを動かすとレイヤー4(MOUSE)に切り替わる。スクロールはエンコーダーで行う
     automouse-layer = <4>;
 
-    // arrows {
-    //     layers = <3>;
-    //     bindings =
-    //         <&kp RIGHT_ARROW>,
-    //         <&kp LEFT_ARROW>,
-    //         <&kp UP_ARROW>,
-    //         <&kp DOWN_ARROW>;
+    // レイヤー3でボールを転がすと、トラックパッドの3本指スワイプと同じ動作をする
+    swipe_actions {
+        layers = <3>;
+        // ボールの方向: 右, 左, 上, 下 の順
+        bindings =
+            <&kp LC(LEFT)>,  // 右: 左隣のデスクトップへ
+            <&kp LC(RIGHT)>, // 左: 右隣のデスクトップへ
+            <&kp LC(UP)>,    // 上: Mission Control
+            <&kp LC(DOWN)>;  // 下: アプリExposé
 
-    //     tick = <10>;
-    //     wait-ms = <5>;
-    //     tap-ms = <5>;
-    // };
+        // 1回反応するまでに転がす量。大きくすると反応しにくくなる
+        tick = <120>;
+        tap-ms = <20>;
+        wait-ms = <10>;
+    };
 };
 
 / {
