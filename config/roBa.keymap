@@ -4,7 +4,7 @@
 #include <dt-bindings/zmk/pointing.h>
 
 // エンコーダー1回分のスクロール量（ホイールの目盛り数）。大きくすると速くなる
-#define ENC_SCROLL_LINES 3
+#define ENC_SCROLL_LINES 1
 // &mscは16msごとに 速度*16/1000 を送る。tap-ms = 24 の間に送信は1回なので、63で1目盛りになる
 #define ENC_SCROLL_SPEED (ENC_SCROLL_LINES * 63)
 
