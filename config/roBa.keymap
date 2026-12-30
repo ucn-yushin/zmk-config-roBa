@@ -80,7 +80,7 @@
             tapping-term-ms = <200>;
         };
 
-        // 長押し: レイヤー1(NUM) / 1回押して長押し: レイヤー2(ARROW) / 2回押して長押し: レイヤー3(空き)
+        // 長押し: レイヤー1(NUM) / 1回押して長押し: レイヤー2(ARROW) / 2回押して長押し: レイヤー3(WINDOW)
         td_layers: td_layers {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
@@ -131,13 +131,15 @@
             sensor-bindings = <&inc_dec_kp LC(PAGE_UP) LC(PAGE_DOWN)>;
         };
 
-        // 未使用（空き）
-        layer_3 {
+        // Esc(Q) と Rectangle のウィンドウ操作 (Ctrl+Option+キー)
+        // E/T: 左右2/3  D/F/G: 1/3  Z/X: 左右3/4  C/V/B/N: 1/4  U/I/M/,: 左上/右上/左下/右下
+        // H/J/K/L: 左/下/上/右半分  =/-: 拡大/縮小  Enter: 最大化  BkSp: 元に戻す
+        WINDOW {
             bindings = <
-&trans  &trans  &trans  &trans  &trans                      &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                          &trans
+&kp ESC        &trans         &kp LC(LA(E))  &trans         &kp LC(LA(T))                                 &trans                 &kp LC(LA(U))     &kp LC(LA(I))   &trans             &trans
+&trans         &trans         &kp LC(LA(D))  &kp LC(LA(F))  &kp LC(LA(G))  &trans      &kp LC(LA(EQUAL))  &kp LC(LA(LEFT))       &kp LC(LA(DOWN))  &kp LC(LA(UP))  &kp LC(LA(RIGHT))  &trans
+&kp LC(LA(Z))  &kp LC(LA(X))  &kp LC(LA(C))  &kp LC(LA(V))  &kp LC(LA(B))  &trans      &kp LC(LA(MINUS))  &kp LC(LA(N))          &kp LC(LA(J))     &kp LC(LA(K))   &trans             &trans
+&trans         &trans         &trans         &trans         &trans         &trans      &kp LC(LA(ENTER))  &kp LC(LA(BACKSPACE))                                                       &trans
             >;
         };
 
