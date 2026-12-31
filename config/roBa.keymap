@@ -19,8 +19,9 @@
 };
 
 &trackball {
-    // ボールを動かすとレイヤー4(MOUSE)に切り替わる
-    automouse-layer = <4>;
+    // ボールを動かすとレイヤー1(MOUSE)に切り替わる
+    // ARROWとWINDOWより小さい番号にすること。大きいと、ボールを動かしている間それらが隠れてしまう
+    automouse-layer = <1>;
 
     // レイヤー2でボールを転がすと、トラックパッドの2本指と同じ向きに上下左右スクロールする
     // 速さは roBa_R.conf の CONFIG_PMW3610_SCROLL_TICK で調整（大きくすると遅くなる）
@@ -92,12 +93,12 @@
             tapping-term-ms = <200>;
         };
 
-        // 長押し: レイヤー1(NUM) / 1回押して長押し: レイヤー2(ARROW) / 2回押して長押し: レイヤー3(WINDOW)
+        // 長押し: レイヤー4(NUM) / 1回押して長押し: レイヤー2(ARROW) / 2回押して長押し: レイヤー3(WINDOW)
         td_layers: td_layers {
             compatible = "zmk,behavior-tap-dance";
             #binding-cells = <0>;
             tapping-term-ms = <250>;
-            bindings = <&mo 1>, <&mo 2>, <&mo 3>;
+            bindings = <&mo 4>, <&mo 2>, <&mo 3>;
         };
 
         enc_scroll: enc_scroll {
@@ -123,12 +124,13 @@
             sensor-bindings = <&enc_scroll>;
         };
 
-        NUM {
+        // ボールを動かしている間だけ有効。J: 左クリック, K: 右クリック
+        MOUSE {
             bindings = <
-&kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp NUMBER_4  &kp NUMBER_5                              &kp NUMBER_6  &kp NUMBER_7  &kp NUMBER_8      &kp NUMBER_9       &kp NUMBER_0
-&kp LCTRL     &trans        &trans        &trans        &trans        &trans              &trans  &trans        &trans        &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp SQT
-&trans        &trans        &trans        &trans        &trans        &kp LEFT_SHIFT      &trans  &trans        &trans        &trans            &kp BACKSLASH      &kp GRAVE
-&trans        &trans        &trans        &trans        &trans        &trans              &trans  &trans                                                           &trans
+&trans  &trans  &trans  &trans  &trans                      &trans  &trans    &trans    &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &mkp MB1  &mkp MB2  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans    &trans    &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                              &trans
             >;
         };
 
@@ -155,13 +157,12 @@
             >;
         };
 
-        // ボールを動かしている間だけ有効。J: 左クリック, K: 右クリック
-        MOUSE {
+        NUM {
             bindings = <
-&trans  &trans  &trans  &trans  &trans                      &trans  &trans    &trans    &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &mkp MB1  &mkp MB2  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans    &trans    &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans                              &trans
+&kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp NUMBER_4  &kp NUMBER_5                              &kp NUMBER_6  &kp NUMBER_7  &kp NUMBER_8      &kp NUMBER_9       &kp NUMBER_0
+&kp LCTRL     &trans        &trans        &trans        &trans        &trans              &trans  &trans        &trans        &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp SQT
+&trans        &trans        &trans        &trans        &trans        &kp LEFT_SHIFT      &trans  &trans        &trans        &trans            &kp BACKSLASH      &kp GRAVE
+&trans        &trans        &trans        &trans        &trans        &trans              &trans  &trans                                                           &trans
             >;
         };
     };
