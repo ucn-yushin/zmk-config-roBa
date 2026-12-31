@@ -15,7 +15,7 @@
 
 // エンコーダー1回転あたりの反応回数（roBa.dtsiでは10）。小さくすると反応しにくくなる
 &sensors {
-    triggers-per-rotation = <5>;
+    triggers-per-rotation = <3>;
 };
 
 &trackball {
