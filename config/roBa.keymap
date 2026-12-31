@@ -13,6 +13,11 @@
     quick-tap-ms = <0>;
 };
 
+// エンコーダー1回転あたりの反応回数（roBa.dtsiでは10）。小さくすると反応しにくくなる
+&sensors {
+    triggers-per-rotation = <5>;
+};
+
 &trackball {
     // ボールを動かすとレイヤー4(MOUSE)に切り替わる。スクロールはエンコーダーで行う
     automouse-layer = <4>;
